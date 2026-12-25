@@ -1,0 +1,9 @@
+1. Copiar la carpeta grbl en la carpeta de librerias de arduino
+
+2. Subir el codigo con grblUpload desde arduino IDE
+
+Esta modificacion permite hacer home con el lapiz arriba sin arrastrarlo:
+En limits.c se agregaron dos lineas despues de la linea 165:
+165 pl_data->condition = (PL_COND_FLAG_SYSTEM_MOTION|PL_COND_FLAG_NO_FEED_OVERRIDE);  // ya existe
+    pl_data->condition |= gc_state.modal.spindle;     // agregar    
+    pl_data->spindle_speed = gc_state.spindle_speed;  // agregar
